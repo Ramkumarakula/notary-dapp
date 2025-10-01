@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Decentralized Notary Service</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Decentralized Notary Service</h1>
+        <p>Notarize or verify a document hash on the Sepolia test network.</p>
+
+        <div class="card">
+            <h2>Notarize a Document</h2>
+            <form id="notarizeForm">
+                <input type="file" id="documentFile" required>
+                <button type="submit">Notarize</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Verify a Document</h2>
+            <form id="verifyForm">
+                <input type="file" id="verifyFile" required>
+                <button type="submit">Verify</button>
+            </form>
+        </div>
+        
+        <div id="statusMessage"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script> 
+    <script src="script.js"></script>
+</body>
+</html>
