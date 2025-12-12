@@ -1,34 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Decentralized Notary Service</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralized Notary 3.0</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background-color: #f7f9fa; /* Light background */
+            color: #1a1a1a; /* Dark text */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .brutalist-border {
+            border: 3px solid #1a1a1a;
+            box-shadow: 8px 8px 0px #1a1a1a;
+        }
+        .brutalist-card {
+            border: 3px solid #1a1a1a;
+            background-color: #ffffff;
+            transition: transform 0.1s;
+        }
+        .brutalist-button {
+            border: 3px solid #1a1a1a;
+            background-color: #ffcc00; /* High-contrast Yellow */
+            color: #1a1a1a;
+            font-weight: bold;
+            box-shadow: 4px 4px 0px #1a1a1a;
+        }
+        .brutalist-button:hover {
+            box-shadow: 2px 2px 0px #1a1a1a;
+            transform: translate(2px, 2px);
+        }
+        .brutalist-input {
+            border: 2px solid #1a1a1a;
+            background-color: #ffffff;
+        }
+    </style>
 </head>
-<body>
+<body class="p-4">
+    <!-- CONNECT WALLET BUTTON -->
+    <button id="connectWalletBtn" class="connect-button py-2 px-4 text-sm rounded-none brutalist-button absolute top-4 right-4">
+        CONNECT WALLET
+    </button>
+    
     <div class="container">
-        <h1>Decentralized Notary Service</h1>
-        <p>Notarize or verify a document hash on the Sepolia test network.</p>
+        <div class="w-full max-w-4xl p-8 brutalist-card rounded-none space-y-8">
+            <header class="text-center space-y-2 border-b-4 border-gray-900 pb-4">
+                <h1 class="text-4xl font-extrabold text-gray-900">IMMUTABLE ANCHOR 3.0</h1>
+                <p class="text-gray-700 text-sm">Secure Your Digital Fingerprint on Sepolia.</p>
+            </header>
 
-        <div class="card">
-            <h2>Notarize a Document</h2>
-            <form id="notarizeForm">
-                <input type="file" id="documentFile" required>
-                <button type="submit">Notarize</button>
-            </form>
-        </div>
+            <div class="flex space-x-6">
+                <!-- LEFT SIDE: FORMS -->
+                <div class="w-1/2 space-y-6">
+                    <!-- NOTARIZE CARD -->
+                    <div class="p-6 brutalist-card bg-gray-100 rounded-none space-y-4">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            [ + ] NOTARIZE
+                        </h2>
+                        <form id="notarizeForm" class="space-y-4">
+                            <input type="file" id="documentFile" required class="w-full text-sm brutalist-input p-2 file:mr-4 file:py-1 file:px-2 file:rounded-none file:border-0 file:text-sm file:font-semibold file:bg-gray-200 hover:file:bg-gray-300">
+                            <button type="submit" class="w-full py-3 brutalist-button text-base">
+                                EXECUTE TRANSACTION
+                            </button>
+                        </form>
+                    </div>
 
-        <div class="card">
-            <h2>Verify a Document</h2>
-            <form id="verifyForm">
-                <input type="file" id="verifyFile" required>
-                <button type="submit">Verify</button>
-            </form>
+                    <!-- VERIFY CARD -->
+                    <div class="p-6 brutalist-card bg-gray-100 rounded-none space-y-4">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            [ ? ] VERIFY
+                        </h2>
+                        <form id="verifyForm" class="space-y-4">
+                            <input type="file" id="verifyFile" required class="w-full text-sm brutalist-input p-2 file:mr-4 file:py-1 file:px-2 file:rounded-none file:border-0 file:text-sm file:font-semibold file:bg-gray-200 hover:file:bg-gray-300">
+                            <button type="submit" class="w-full py-3 brutalist-button text-base bg-gray-700 text-white hover:bg-gray-800">
+                                CHECK ON-CHAIN RECORD
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: STATUS & HISTORY -->
+                <div class="w-1/2 space-y-6">
+                    <!-- STATUS MESSAGE SECTION -->
+                    <div class="pt-2 space-y-3">
+                        <h3 class="text-lg font-bold text-gray-900">SYSTEM STATUS</h3>
+                        <div id="statusMessage" class="p-4 text-sm rounded-none brutalist-border bg-yellow-100 text-gray-900">
+                            Awaiting initialization...
+                        </div>
+                    </div>
+
+                    <!-- NOTARIZATION HISTORY -->
+                    <div id="recordListContainer" class="pt-2 space-y-3">
+                        <h3 class="text-lg font-bold text-gray-900 border-b-2 border-gray-900 pb-2">TRANSACTION HISTORY</h3>
+                        <ul id="recordList" class="p-4 bg-white brutalist-border rounded-none max-h-96 overflow-y-auto space-y-3 text-xs text-gray-700">
+                            <li class="text-center text-gray-500">Connect wallet to view history.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <div id="statusMessage"></div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script> 
+    
+    <!-- 3. LOCAL ETHERS LIBRARY -->
+    <script src="ethers.umd.min.js"></script> 
+    <!-- 4. PROJECT LOGIC -->
     <script src="script.js"></script>
 </body>
 </html>
